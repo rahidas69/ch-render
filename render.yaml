@@ -2,15 +2,13 @@ services:
   - type: web
     name: chromium-sqlite-browser
     runtime: docker
-    plan: starter
-    disk:
-      name: sqlite-data
-      mountPath: /var/data
-      sizeGB: 1
+    plan: free
     envVars:
       - key: VNC_PASSWORD
         generateValue: true
-      - key: SQLITE_DB_PATH
-        value: /var/data/browser_data.db
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
       - key: SYNC_INTERVAL_SECONDS
-        value: "60"
+        value: "90"
